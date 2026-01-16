@@ -122,6 +122,56 @@ body {
   background-color: #28a745;
 }
 
+/* Preview Mode Banner - Prominent Indicator */
+.preview-mode-banner {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+  border-bottom: 3px solid #f57c00;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+  }
+}
+
+.preview-mode-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #fff;
+}
+
+.preview-mode-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.preview-mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.preview-mode-text strong {
+  font-size: 1rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.preview-mode-description {
+  font-size: 0.875rem;
+  opacity: 0.95;
+  font-weight: 500;
+}
+
 /* Editor Content */
 .editor-content {
   padding: 1.5rem;
