@@ -7,7 +7,17 @@ import { setupLazyLoading, markPerformance, measurePerformance } from '../utils/
  * Implements lazy loading for images
  * Measures rendering performance
  */
-const PreviewPanel = memo(({ content, name, title, links }) => {
+const PreviewPanel = memo(({
+  content,
+  name,
+  title,
+  links,
+  profilePicture,
+  location,
+  email,
+  phone,
+  socialMedia
+}) => {
   const previewRef = useRef(null);
 
   useEffect(() => {
@@ -27,7 +37,7 @@ const PreviewPanel = memo(({ content, name, title, links }) => {
     return () => {
       if (cleanup) cleanup();
     };
-  }, [content, name, title, links]);
+  }, [content, name, title, links, profilePicture, location, email, phone, socialMedia]);
 
   return (
     <div className="preview-panel" ref={previewRef}>
@@ -38,6 +48,18 @@ const PreviewPanel = memo(({ content, name, title, links }) => {
 
       <div className="preview-content">
         <div className="bio-preview">
+          {/* Profile Picture */}
+          {profilePicture && (
+            <div className="bio-profile-picture">
+              <img
+                src={profilePicture}
+                alt={name || 'Profile'}
+                className="profile-image"
+                loading="lazy"
+              />
+            </div>
+          )}
+
           {/* Profile Section */}
           {name && (
             <div className="bio-name">
@@ -52,10 +74,92 @@ const PreviewPanel = memo(({ content, name, title, links }) => {
             </div>
           )}
 
+          {/* Location */}
+          {location && (
+            <div className="bio-location">
+              <span className="location-icon">📍</span>
+              <span>{location}</span>
+            </div>
+          )}
+
           {/* Bio Content Section */}
           {content && (
             <div className="bio-content">
               <p>{content}</p>
+            </div>
+          )}
+
+          {/* Contact Information */}
+          {(email || phone) && (
+            <div className="bio-contact">
+              <h3>Contact</h3>
+              <div className="contact-items">
+                {email && (
+                  <div className="contact-item">
+                    <span className="contact-icon">✉️</span>
+                    <a href={`mailto:${email}`}>{email}</a>
+                  </div>
+                )}
+                {phone && (
+                  <div className="contact-item">
+                    <span className="contact-icon">📞</span>
+                    <a href={`tel:${phone}`}>{phone}</a>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Social Media */}
+          {socialMedia && (socialMedia.twitter || socialMedia.linkedin || socialMedia.github || socialMedia.instagram) && (
+            <div className="bio-social">
+              <h3>Social Media</h3>
+              <div className="social-items">
+                {socialMedia.twitter && (
+                  <a
+                    href={`https://twitter.com/${socialMedia.twitter.replace('@', '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link twitter"
+                    aria-label="Twitter"
+                  >
+                    Twitter: {socialMedia.twitter}
+                  </a>
+                )}
+                {socialMedia.linkedin && (
+                  <a
+                    href={`https://${socialMedia.linkedin.startsWith('http') ? socialMedia.linkedin.replace(/^https?:\/\//, '') : socialMedia.linkedin}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link linkedin"
+                    aria-label="LinkedIn"
+                  >
+                    LinkedIn
+                  </a>
+                )}
+                {socialMedia.github && (
+                  <a
+                    href={`https://${socialMedia.github.startsWith('http') ? socialMedia.github.replace(/^https?:\/\//, '') : socialMedia.github}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link github"
+                    aria-label="GitHub"
+                  >
+                    GitHub
+                  </a>
+                )}
+                {socialMedia.instagram && (
+                  <a
+                    href={`https://instagram.com/${socialMedia.instagram.replace('@', '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link instagram"
+                    aria-label="Instagram"
+                  >
+                    Instagram: {socialMedia.instagram}
+                  </a>
+                )}
+              </div>
             </div>
           )}
 
@@ -81,9 +185,9 @@ const PreviewPanel = memo(({ content, name, title, links }) => {
           )}
 
           {/* Empty State */}
-          {!name && !title && !content && (!links || links.length === 0) && (
+          {!name && !title && !content && !profilePicture && !location && !email && !phone && (!links || links.length === 0) && (!socialMedia || (!socialMedia.twitter && !socialMedia.linkedin && !socialMedia.github && !socialMedia.instagram)) && (
             <div className="bio-empty-state">
-              <p>Start typing to see your bio preview...</p>
+              <p>Start typing to see your personalized profile preview...</p>
             </div>
           )}
         </div>
@@ -97,7 +201,12 @@ const PreviewPanel = memo(({ content, name, title, links }) => {
     prevProps.content === nextProps.content &&
     prevProps.name === nextProps.name &&
     prevProps.title === nextProps.title &&
-    JSON.stringify(prevProps.links) === JSON.stringify(nextProps.links)
+    prevProps.profilePicture === nextProps.profilePicture &&
+    prevProps.location === nextProps.location &&
+    prevProps.email === nextProps.email &&
+    prevProps.phone === nextProps.phone &&
+    JSON.stringify(prevProps.links) === JSON.stringify(nextProps.links) &&
+    JSON.stringify(prevProps.socialMedia) === JSON.stringify(nextProps.socialMedia)
   );
 });
 
