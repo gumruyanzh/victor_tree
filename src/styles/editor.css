@@ -39,6 +39,23 @@ body {
 .app-header p {
   opacity: 0.9;
   font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.btn-clear-profile {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.btn-clear-profile:hover {
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Performance Warning */
@@ -219,6 +236,31 @@ textarea.form-control {
   background-color: #c82333;
 }
 
+/* Social Media Fields */
+.social-media-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.social-media-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.social-media-item label {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  color: #495057;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .social-media-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Preview Content - Optimized for smooth rendering */
 .preview-content {
   padding: 1.5rem;
@@ -232,6 +274,21 @@ textarea.form-control {
 .bio-preview {
   max-width: 600px;
   margin: 0 auto;
+  text-align: center;
+}
+
+/* Profile Picture */
+.bio-profile-picture {
+  margin-bottom: 1.5rem;
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #667eea;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .bio-name h1 {
@@ -247,8 +304,24 @@ textarea.form-control {
   font-weight: 400;
 }
 
+/* Location */
+.bio-location {
+  margin-bottom: 1.5rem;
+  color: #6c757d;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.location-icon {
+  font-size: 1.2rem;
+}
+
 .bio-content {
   margin-bottom: 2rem;
+  text-align: left;
 }
 
 .bio-content p {
@@ -256,6 +329,97 @@ textarea.form-control {
   color: #555;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* Contact Information */
+.bio-contact {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.bio-contact h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contact-icon {
+  font-size: 1.2rem;
+}
+
+.contact-item a {
+  color: #667eea;
+  text-decoration: none;
+  transition: color 0.15s ease-in-out;
+}
+
+.contact-item a:hover {
+  color: #5568d3;
+  text-decoration: underline;
+}
+
+/* Social Media */
+.bio-social {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.bio-social h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.social-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.social-link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: transform 0.15s ease-in-out, opacity 0.15s ease-in-out;
+}
+
+.social-link:hover {
+  transform: translateX(5px);
+  opacity: 0.9;
+}
+
+.social-link.twitter {
+  background-color: #1da1f2;
+}
+
+.social-link.linkedin {
+  background-color: #0077b5;
+}
+
+.social-link.github {
+  background-color: #333;
+}
+
+.social-link.instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 }
 
 .bio-links {
